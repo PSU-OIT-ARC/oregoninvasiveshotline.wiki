@@ -142,8 +142,8 @@ Install data fixtures
     /opt/venv/bin/python manage.py loaddata severity
     /opt/venv/bin/python manage.py loaddata species
 
-Notes
------
+Further notes
+-------------
 
 At this point, you should have a fully-functional local environment.
 
@@ -158,3 +158,23 @@ populated as they would be in production.
 You can populate this environment with reports by simply running
 through the report workflow `/reports/create` and attaching arbitrary
 images you might have lying around.
+
+To programmatically generate data, you can review the tests shipped
+with the application, e.g., `oregoninvasiveshotline/reports/tests.py`.
+
+As an example::
+
+  docker compose exec app /bin/bash
+  /opt/venv/bin/python manage.py shell
+  >>> from django.contrib.gis.geos import Point
+  >>> from oregoninvasiveshotline.reports.models import *
+  >>> from oregoninvasiveshotline.species.models import *
+  >>> TEST_POINT = Point()
+  >>> user = User.objects.all()[0]
+  >>> for i in range(10):
+  ...     Report.objects.create(
+  ...         point=,
+  ...         created_by=user,
+  ...         reported_category=Category.objects.order_by('?')[0],
+  ...         reported_species=Species.objects.order_by('?')[0]
+  ...     )

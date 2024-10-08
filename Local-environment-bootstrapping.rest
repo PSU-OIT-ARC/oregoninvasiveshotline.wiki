@@ -34,8 +34,8 @@ Prepare database
 
     docker compose up -d postgres && docker compose logs -f postgres
 
-  This image will reinitialize your local database with its data-
-  backing stored (again) on the path `${VOLUME_PATH}/postgres/11/main`.
+  This image will reinitialize your local database with its file-backed
+  storage on the path `${VOLUME_PATH}/postgres/11/main`.
 
 - Run the bootstrap container in order to ensure that the application
   is created and up-to-date::

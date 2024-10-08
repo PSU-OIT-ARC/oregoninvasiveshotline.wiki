@@ -4,14 +4,13 @@ environment is populated with "managed" (as opposed to user-generated) data.
 Prepare containers
 ------------------
 
-If not already available, you might need to build containers which use
-the locally-defined image defined by `docker/Dockerfile` (all of the
-application containers)::
+If not already available, you might need to build the image defined by
+`docker/Dockerfile` (used by all of the application containers)::
 
   docker compose build
 
 Due to the advancing age of the codebase, you will likely need to
-disable a check that is run by default::
+disable a check that is present in `docker/Docker`::
 
   RUN PIPENV_CUSTOM_VENV_NAME=${APP_ENV} pipenv check
 

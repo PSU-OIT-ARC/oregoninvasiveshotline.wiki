@@ -166,10 +166,14 @@ As an example::
 
   docker compose exec app /bin/bash
   /opt/venv/bin/python manage.py shell
+  >>> import random
   >>> from django.contrib.gis.geos import Point
   >>> from oregoninvasiveshotline.reports.models import *
   >>> from oregoninvasiveshotline.species.models import *
-  >>> TEST_POINT = Point()
+  >>> TEST_POINT = Point(
+  ...     -122 - random.randrange(0,100,1) * 0.01,
+  ...     45 + random.randrange(0,100,1) * 0.01
+  ... )
   >>> user = User.objects.all()[0]
   >>> for i in range(10):
   ...     Report.objects.create(

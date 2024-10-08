@@ -1,6 +1,24 @@
 This page describes the steps required to ensure that a local development
 environment is populated with "managed" (as opposed to user-generated) data.
 
+Prepare containers
+------------------
+
+If not already available, you might need to build containers which use
+the locally-defined image defined by `docker/Dockerfile` (all of the
+application containers)::
+
+  docker compose build
+
+Due to the advancing age of the codebase, you will likely need to
+disable a check that is run by default::
+
+  RUN PIPENV_CUSTOM_VENV_NAME=${APP_ENV} pipenv check
+
+Simply comment out this line be prepending a '#'::
+
+  #RUN PIPENV_CUSTOM_VENV_NAME=${APP_ENV} pipenv check
+
 Prepare database
 ----------------
 
@@ -91,24 +109,6 @@ Prepare database
     bootstrap-1  | Docker secret 'GOOGLE_API_KEY' is unavailable.
     bootstrap-1  | 
     bootstrap-1  | 0 static files copied to '/static', 213 unmodified.
-
-Prepare containers
-------------------
-
-If not already available, you might need to build containers which use
-the locally-defined image defined by `docker/Dockerfile` (all of the
-application containers)::
-
-  docker compose build
-
-Due to the advancing age of the codebase, you will likely need to
-disable a check that is run by default::
-
-  RUN PIPENV_CUSTOM_VENV_NAME=${APP_ENV} pipenv check
-
-Simply comment out this line be prepending a '#'::
-
-  #RUN PIPENV_CUSTOM_VENV_NAME=${APP_ENV} pipenv check
 
 Install data fixtures
 ---------------------

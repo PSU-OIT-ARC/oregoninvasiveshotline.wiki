@@ -169,15 +169,22 @@ As an example::
   >>> from django.contrib.gis.geos import Point
   >>> from oregoninvasiveshotline.reports.models import *
   >>> from oregoninvasiveshotline.species.models import *
-  >>> TEST_POINT = Point(
-  ...     -122 - random.randrange(0,100,1) * 0.01,
-  ...     45 + random.randrange(0,100,1) * 0.01
-  ... )
-  >>> user = User.objects.all()[0]
+  >>>
+  >>> users = User.objects.order_by('?')
+  >>> categories = Category.objects.order_by('?')
+  >>> species = Species.objects.order_by('?')
   >>> for i in range(10):
-  ...     Report.objects.create(
-  ...         point=,
-  ...         created_by=user,
-  ...         reported_category=Category.objects.order_by('?')[0],
-  ...         reported_species=Species.objects.order_by('?')[0]
-  ...     )
+  ...    point = Point(
+  ...        -122 - random.randrange(0,100,1) * 0.01,
+  ...        45 + random.randrange(0,100,1) * 0.01
+  ...    )
+  ...    county = None
+  ...    if County.objects.filter(the_geom__intersects=point).exists():
+  ...        county = County.objects.get(the_geom__intersects=point)
+  ...    Report.objects.create(
+  ...        point=point,
+  ...        county=county,
+  ...        created_by=users[random.randrange(1, users.count(), 1) - 1],
+  ...        reported_category=categories[random.randrange(1, categories.count(), 1) - 1],
+  ...        reported_species=species[random.randrange(1, species.count(), 1) - 1]
+  ...    )
